@@ -24,7 +24,7 @@ async function routes(fastify) {
 
   fastify.post(
     '/',
-    { preHandler: [fastify.authenticate] },
+    { preHandler: [fastify.authorizeAdmin] },
     async (request, reply) => {
       try {
         const product = await createProduct(fastify, request.body);
@@ -39,7 +39,7 @@ async function routes(fastify) {
 
   fastify.put(
     '/:id',
-    { preHandler: [fastify.authenticate] },
+    { preHandler: [fastify.authorizeAdmin] },
     async (request, reply) => {
       const id = Number(request.params.id);
       try {
@@ -59,7 +59,7 @@ async function routes(fastify) {
 
   fastify.delete(
     '/:id',
-    { preHandler: [fastify.authenticate] },
+    { preHandler: [fastify.authorizeAdmin] },
     async (request, reply) => {
       const id = Number(request.params.id);
       await deleteProduct(fastify, id);

@@ -6,18 +6,26 @@ const {
 } = require('../controllers/inventory');
 
 async function routes(fastify) {
-  fastify.get('/', async () => {
-    return getInventorySummary(fastify);
-  });
+  fastify.get(
+    '/',
+    { preHandler: [fastify.authorizeAdmin] },
+    async () => {
+      return getInventorySummary(fastify);
+    }
+  );
 
-  fastify.get('/movements', async (request) => {
-    const productId = request.query.productId ? Number(request.query.productId) : undefined;
-    return listMovements(fastify, productId);
-  });
+  fastify.get(
+    '/movements',
+    { preHandler: [fastify.authorizeAdmin] },
+    async (request) => {
+      const productId = request.query.productId ? Number(request.query.productId) : undefined;
+      return listMovements(fastify, productId);
+    }
+  );
 
   fastify.post(
     '/movements',
-    { preHandler: [fastify.authenticate] },
+    { preHandler: [fastify.authorizeAdmin] },
     async (request, reply) => {
       try {
         movementSchema.parse(request.body);

@@ -12,10 +12,21 @@ const app = Fastify({
   logger: true,
 });
 
-// Simple auth decorator using JWT
+// Simple auth decorators using JWT
 app.decorate('authenticate', async (request, reply) => {
   try {
     await request.jwtVerify();
+  } catch (err) {
+    reply.code(401).send({ message: 'Não autorizado' });
+  }
+});
+
+app.decorate('authorizeAdmin', async (request, reply) => {
+  try {
+    await request.jwtVerify();
+    if (request.user?.role !== 'admin') {
+      reply.code(403).send({ message: 'Acesso negado' });
+    }
   } catch (err) {
     reply.code(401).send({ message: 'Não autorizado' });
   }

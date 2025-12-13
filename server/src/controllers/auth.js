@@ -20,4 +20,9 @@ async function login(fastify, body) {
   return { token, user: { email: data.email, role: 'admin' } };
 }
 
-module.exports = { login, credentialsSchema };
+async function me(request) {
+  // request.user é preenchido pelo fastify-jwt após jwtVerify
+  return { user: request.user };
+}
+
+module.exports = { login, credentialsSchema, me };

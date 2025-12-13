@@ -1,42 +1,86 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  font-family: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  color: #0f172a;
-  background-color: #0a0c12;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  --bg: #0b101a;
-  --panel: #0f1626;
-  --muted: #c8d2e1;
-  --primary: #f59e0b;
-  --primary-dark: #b45309;
-  --border: rgba(255, 255, 255, 0.08);
-  --card: rgba(255, 255, 255, 0.02);
+  --background: 0.99 0.005 240;
+  --foreground: 0.15 0.02 240;
+  --card: 1 0 0;
+  --card-foreground: 0.15 0.02 240;
+  --popover: 1 0 0;
+  --popover-foreground: 0.15 0.02 240;
+  --primary: 0.45 0.15 240;
+  --primary-foreground: 0.98 0 0;
+  --secondary: 0.96 0.01 240;
+  --secondary-foreground: 0.15 0.02 240;
+  --muted: 0.96 0.01 240;
+  --muted-foreground: 0.5 0.02 240;
+  --accent: 0.55 0.18 220;
+  --accent-foreground: 0.98 0 0;
+  --destructive: 0.577 0.245 27.325;
+  --destructive-foreground: 0.98 0 0;
+  --border: 0.9 0.01 240;
+  --input: 0.9 0.01 240;
+  --ring: 0.45 0.15 240;
+  --chart-1: 0.45 0.15 240;
+  --chart-2: 0.55 0.18 220;
+  --chart-3: 0.6 0.12 200;
+  --chart-4: 0.5 0.1 260;
+  --chart-5: 0.4 0.14 230;
+  --radius: 0.5rem;
+  --sidebar: 0.98 0.005 240;
+  --sidebar-foreground: 0.15 0.02 240;
+  --sidebar-primary: 0.45 0.15 240;
+  --sidebar-primary-foreground: 0.98 0 0;
+  --sidebar-accent: 0.96 0.01 240;
+  --sidebar-accent-foreground: 0.15 0.02 240;
+  --sidebar-border: 0.9 0.01 240;
+  --sidebar-ring: 0.45 0.15 240;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+.dark {
+  --background: 0.12 0.02 240;
+  --foreground: 0.96 0.01 240;
+  --card: 0.15 0.02 240;
+  --card-foreground: 0.96 0.01 240;
+  --popover: 0.15 0.02 240;
+  --popover-foreground: 0.96 0.01 240;
+  --primary: 0.6 0.18 230;
+  --primary-foreground: 0.12 0.02 240;
+  --secondary: 0.2 0.02 240;
+  --secondary-foreground: 0.96 0.01 240;
+  --muted: 0.2 0.02 240;
+  --muted-foreground: 0.6 0.02 240;
+  --accent: 0.55 0.18 220;
+  --accent-foreground: 0.96 0.01 240;
+  --destructive: 0.396 0.141 25.723;
+  --destructive-foreground: 0.96 0.01 240;
+  --border: 0.22 0.02 240;
+  --input: 0.22 0.02 240;
+  --ring: 0.6 0.18 230;
+  --chart-1: 0.6 0.18 230;
+  --chart-2: 0.55 0.18 220;
+  --chart-3: 0.6 0.12 200;
+  --chart-4: 0.5 0.1 260;
+  --chart-5: 0.4 0.14 230;
+  --sidebar: 0.15 0.02 240;
+  --sidebar-foreground: 0.96 0.01 240;
+  --sidebar-primary: 0.6 0.18 230;
+  --sidebar-primary-foreground: 0.12 0.02 240;
+  --sidebar-accent: 0.2 0.02 240;
+  --sidebar-accent-foreground: 0.96 0.01 240;
+  --sidebar-border: 0.22 0.02 240;
+  --sidebar-ring: 0.6 0.18 230;
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: radial-gradient(circle at 20% 20%, rgba(245, 158, 11, 0.12), transparent 30%),
-    radial-gradient(circle at 80% 10%, rgba(14, 165, 233, 0.14), transparent 32%),
-    #0a0c12;
-  color: #e2e8f0;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-img {
-  max-width: 100%;
-  display: block;
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
 }
